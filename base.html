@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SmartTourist{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+
+    <ul class="nav-left">
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'map' %}">Map</a></li>
+        <li><a href="{% url 'risk' %}">AI Risk</a></li>
+        <li><a href="{% url 'iot' %}">IoT</a></li>
+        <li><a href="{% url 'blockchain' %}">Blockchain</a></li>
+    </ul>
+
+    <ul class="nav-right">
+        {% if user.is_authenticated %}
+            <li class="profile-dropdown">
+                <a href="#"><i class="fa-solid fa-user"></i> {{ user.username }}</a>
+                <ul class="dropdown">
+                    <li><a href="{% url 'profile' %}">Profile</a></li>
+                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                </ul>
+            </li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

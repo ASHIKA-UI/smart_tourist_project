@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockchain ID Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="iot.html">IoT</a></li>
+        <li><a href="map.html">Map</a></li>
+    </ul>
+</nav>
+
+<section class="blockchain-section">
+
+    <h2>Blockchain ID Verification</h2>
+
+    <div class="id-card">
+        <i class="fa-solid fa-user-shield"></i>
+
+        <p><strong>Name:</strong> Demo Tourist</p>
+        <p><strong>Govt ID:</strong> XXXX-XXXX-1234</p>
+        <p><strong>Wallet Address:</strong> 0xA3F...92B</p>
+
+        <span id="verifyStatus" class="status pending">
+            ⏳ Not Verified
+        </span>
+
+        <button onclick="verifyID()">Verify using Blockchain</button>
+    </div>
+
+</section>
+
+<script>
+    window.onload = function () {
+    if (localStorage.getItem("isVerified") === "true") {
+        const status = document.getElementById("verifyStatus");
+        status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Blockchain Verified';
+        status.className = "status verified";
+    }
+};
+
+function verifyID() {
+    // save verification status
+    localStorage.setItem("isVerified", "true");
+
+    const status = document.getElementById("verifyStatus");
+    status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Blockchain Verified';
+    status.className = "status verified";
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tourist Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+    <ul class="nav-links">
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+</nav>
+
+<section class="dashboard">
+
+    <h2>Welcome, Tourist</h2>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+    <i class="fa-solid fa-user"></i>
+
+    <p>
+        <strong>Name:</strong> Demo User
+        <span id="verifyBadge" style="margin-left:8px;"></span>
+    </p>
+
+    <p><strong>Location:</strong> Tamil Nadu</p>
+</div>
+
+
+    <!-- Status Cards -->
+    <div class="status-cards">
+        <div class="status safe">
+            <i class="fa-solid fa-shield-check"></i>
+            <h3>Risk Level</h3>
+            <p>LOW</p>
+        </div>
+
+        <div class="status warning">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>Current District</h3>
+            <p>Coimbatore</p>
+        </div>
+
+        <div class="status danger">
+            <i class="fa-solid fa-bell"></i>
+            <h3>SOS Status</h3>
+            <p>Inactive</p>
+        </div>
+    </div>
+
+    <div class="status safe">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>ID Status</h3>
+        <p>Verified</p>
+    </div>
+    <div class="card">
+    <h2>Historical Data (Last 10 Records)</h2>
+    <canvas id="sensorChart" width="400" height="200"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+async function loadChart() {
+    try {
+        const res = await fetch("/iot/history/10/"); // last 10 records
+        const data = await res.json();
+
+        const labels = data.map(d => d.timestamp);
+        const heartRate = data.map(d => d.heart_rate);
+        const temperature = data.map(d => d.temperature);
+
+        const ctx = document.getElementById("sensorChart").getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Heart Rate',
+                        data: heartRate,
+                        borderColor: 'red',
+                        backgroundColor: 'rgba(255,0,0,0.2)',
+                        fill: true
+                    },
+                    {
+                        label: 'Temperature',
+                        data: temperature,
+                        borderColor: 'blue',
+                        backgroundColor: 'rgba(0,0,255,0.2)',
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+
+    } catch (error) {
+        console.error("Error loading chart:", error);
+    }
+}
+
+loadChart();
+</script>
+
+
+    <!-- Chart Placeholder -->
+    <div class="chart-card">
+        <h3>Risk Analysis (AI)</h3>
+        <p>Graph will be displayed here</p>
+    </div>
+
+</section>
+<script>
+window.onload = function () {
+    const badge = document.getElementById("verifyBadge");
+
+    if (localStorage.getItem("isVerified") === "true") {
+        badge.innerHTML = `
+            <span style="color:green;font-weight:bold;">
+                <i class="fa-solid fa-circle-check"></i> Verified Tourist
+            </span>
+        `;
+    } else {
+        badge.innerHTML = `
+            <span style="color:#dc2626;font-weight:bold;">
+                <i class="fa-solid fa-circle-xmark"></i> Not Verified
+            </span>
+        `;
+    }
+};
+</script>
+
+
+</body>
+</html>

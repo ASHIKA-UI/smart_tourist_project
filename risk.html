@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Risk Prediction</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="map.html">Map</a></li>
+    </ul>
+</nav>
+
+<section class="risk-section">
+    <h2>AI Risk Prediction</h2>
+
+    <div class="risk-form">
+        <label>District</label>
+        <select id="district" onchange="loadPlaces()"></select>
+
+        <label>Place</label>
+        <select id="place"></select>
+
+        <button onclick="predictRisk()">Check Risk</button>
+    </div>
+
+    <div id="riskResult" class="risk-result"></div>
+</section>
+
+<script>
+const data = {
+    Chennai: ["Marina Beach", "Central Station", "Airport", "T Nagar"],
+    Coimbatore: ["Gandhipuram", "Railway Station", "Isha", "Marudhamalai"],
+    Madurai: ["Meenakshi Temple", "Periyar Bus Stand", "Airport"],
+    Trichy: ["Rockfort", "Srirangam", "Central Bus Stand"],
+    Salem: ["Yercaud", "Bus Stand", "Railway Station"],
+    Erode: ["Bus Stand", "Textile Market"],
+    Tirunelveli: ["Courtallam", "Bus Stand"],
+    Thoothukudi: ["Harbour", "Beach"],
+    Vellore: ["CMC Hospital", "Vellore Fort"],
+    Kanchipuram: ["Ekambareswarar Temple", "Silk Market"],
+    Thanjavur: ["Brihadeeswarar Temple", "Bus Stand"],
+    Dindigul: ["Kodaikanal Road", "Bus Stand"],
+    Krishnagiri: ["Dam Area", "Bus Stand"],
+    Tiruppur: ["Textile Hub", "Bus Stand"],
+    Nagapattinam: ["Beach", "Port"]
+};
+
+const districtSelect = document.getElementById("district");
+const placeSelect = document.getElementById("place");
+
+for (let district in data) {
+    districtSelect.innerHTML += `<option>${district}</option>`;
+}
+
+function loadPlaces() {
+    placeSelect.innerHTML = "";
+    data[districtSelect.value].forEach(place => {
+        placeSelect.innerHTML += `<option>${place}</option>`;
+    });
+}
+loadPlaces();
+
+function predictRisk() {
+    const risks = ["LOW", "MEDIUM", "HIGH"];
+    const risk = risks[Math.floor(Math.random() * risks.length)];
+    const result = document.getElementById("riskResult");
+
+    result.textContent = "Risk Level: " + risk;
+    result.className = "risk-result " + risk.toLowerCase();
+}
+</script>
+
+</body>
+</html>

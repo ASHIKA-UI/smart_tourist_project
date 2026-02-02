@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logged Out - SmartTourist</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .logout-container {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .logout-container h1 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .logout-container p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .logout-container a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .logout-container a:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <h1>👋 Logged Out</h1>
+        <p>You have successfully logged out of SmartTourist.</p>
+        <a href="{% url 'login' %}">Login Again</a>
+    </div>
+</body>
+</html>

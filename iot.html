@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}IoT Dashboard{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT Live Monitoring</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="risk.html">AI Risk</a></li>
+    </ul>
+</nav>
+
+<section class="iot-section">
+    <h2>Live IoT Monitoring</h2>
+
+    <div class="sensor-grid">
+
+        <div class="sensor-card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3>Heart Rate</h3>
+            <p id="heart">-- bpm</p>
+        </div>
+
+        <div class="sensor-card">
+            <i class="fa-solid fa-temperature-half"></i>
+            <h3>Body Temperature</h3>
+            <p id="temp">-- °C</p>
+        </div>
+
+        <div class="sensor-card">
+            <i class="fa-solid fa-person-walking"></i>
+            <h3>Movement</h3>
+            <p id="motion">--</p>
+        </div>
+
+        <div class="sensor-card">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <h3>GPS Status</h3>
+            <p id="gps">--</p>
+        </div>
+
+    </div>
+
+    <button class="sos-btn" onclick="triggerSOS()">
+        <i class="fa-solid fa-bell"></i> SOS EMERGENCY
+    </button>
+
+    <p id="sosStatus"></p>
+
+</section>
+
+<button onclick="simulateDevice()">Simulate Device Data</button>
+
+<script>
+function simulateDevice() {
+    const randomHR = Math.floor(Math.random() * (120-60)+60);
+    const randomTemp = (Math.random()*(38-36)+36).toFixed(1);
+
+    fetch("/iot/receive/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            heart_rate: randomHR,
+            temperature: randomTemp,
+            latitude: 11.0168,
+            longitude: 76.9558,
+            sos: false
+        })
+    });
+}
+</script>
+
+
+</body>
+</html>

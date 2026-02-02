@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tamil Nadu Risk Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">SmartTourist</div>
+    <ul class="nav-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+</nav>
+
+<section class="map-section">
+    <h2>Tamil Nadu Risk Map</h2>
+
+    <input type="text" id="mapSearch" placeholder="Search district..."
+           style="padding:8px;width:250px;margin-bottom:10px;">
+
+    <button onclick="searchDistrict()">Search</button>
+
+    <div id="map"></div>
+</section>
+
+
+<script>
+var map = L.map('map').setView([11.1271, 78.6569], 7);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+/* ============================
+   TAMIL NADU DISTRICTS + PLACES
+============================ */
+
+const locations = [
+    // Chennai
+    { name: "Chennai", lat: 13.0827, lng: 80.2707, type: "District" },
+    { name: "Marina Beach", lat: 13.0500, lng: 80.2824, type: "Place" },
+    { name: "Mahabalipuram", lat: 12.6269, lng: 80.1928, type: "Place" },
+
+    // Coimbatore
+    { name: "Coimbatore", lat: 11.0168, lng: 76.9558, type: "District" },
+    { name: "Valparai", lat: 10.3252, lng: 76.9550, type: "Place" },
+    { name: "Marudhamalai", lat: 11.0351, lng: 76.8732, type: "Place" },
+
+    // Madurai
+    { name: "Madurai", lat: 9.9252, lng: 78.1198, type: "District" },
+    { name: "Meenakshi Temple", lat: 9.9195, lng: 78.1193, type: "Place" },
+
+    // Trichy
+    { name: "Trichy", lat: 10.7905, lng: 78.7047, type: "District" },
+    { name: "Rockfort Temple", lat: 10.8269, lng: 78.6928, type: "Place" },
+
+    // Salem
+    { name: "Salem", lat: 11.6643, lng: 78.1460, type: "District" },
+    { name: "Yercaud", lat: 11.7753, lng: 78.2093, type: "Place" },
+
+    // Erode
+    { name: "Erode", lat: 11.3410, lng: 77.7172, type: "District" },
+
+    // Tirunelveli
+    { name: "Tirunelveli", lat: 8.7139, lng: 77.7567, type: "District" },
+    { name: "Courtallam", lat: 8.9333, lng: 77.2833, type: "Place" },
+
+    // Thoothukudi
+    { name: "Thoothukudi", lat: 8.7642, lng: 78.1348, type: "District" },
+
+    // Vellore
+    { name: "Vellore", lat: 12.9165, lng: 79.1325, type: "District" },
+
+    // Kanchipuram
+    { name: "Kanchipuram", lat: 12.8342, lng: 79.7036, type: "District" },
+
+    // Thanjavur
+    { name: "Thanjavur", lat: 10.7867, lng: 79.1378, type: "District" },
+    { name: "Brihadeeswarar Temple", lat: 10.7828, lng: 79.1318, type: "Place" },
+
+    // Ooty (Nilgiris)
+    { name: "Nilgiris", lat: 11.4064, lng: 76.6932, type: "District" },
+    { name: "Ooty", lat: 11.4102, lng: 76.6950, type: "Place" },
+
+    // Kanyakumari
+    { name: "Kanyakumari", lat: 8.0883, lng: 77.5385, type: "District" },
+    { name: "Vivekananda Rock", lat: 8.0780, lng: 77.5520, type: "Place" }
+];
+
+/* ============================
+   MARKERS + SEARCH INDEX
+============================ */
+
+const markers = {};
+
+locations.forEach(loc => {
+    const risks = ["LOW", "MEDIUM", "HIGH"];
+    const risk = risks[Math.floor(Math.random() * risks.length)];
+
+    const color =
+        risk === "LOW" ? "green" :
+        risk === "MEDIUM" ? "orange" : "red";
+
+    const marker = L.circleMarker([loc.lat, loc.lng], {
+        radius: loc.type === "District" ? 10 : 7,
+        color: color,
+        fillOpacity: 0.8
+    }).addTo(map).bindPopup(`
+        <b>${loc.name}</b><br>
+        Type: ${loc.type}<br>
+        Risk Level: <b style="color:${color}">${risk}</b>
+    `);
+
+    markers[loc.name.toLowerCase()] = marker;
+});
+
+/* ============================
+   SEARCH FUNCTION
+============================ */
+
+function searchDistrict() {
+    const query = document.getElementById("mapSearch").value.toLowerCase();
+
+    if (markers[query]) {
+        map.setView(markers[query].getLatLng(), 11);
+        markers[query].openPopup();
+    } else {
+        alert("District or place not found");
+    }
+}
+</script>
+
+
+</body>
+</html>
